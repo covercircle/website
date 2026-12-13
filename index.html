@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CoverCircle · From first meeting to policy issued</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://covercircle.in/">
+<meta name="theme-color" content="#23324a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoverCircle">
+<meta property="og:title" content="CoverCircle · From first meeting to policy issued">
+<meta property="og:description" content="Client diary and team app for life insurance advisors and Development Officers. Meetings, follow-ups, proposals and reports in 7 Indian languages.">
+<meta property="og:url" content="https://covercircle.in/">
+<meta property="og:image" content="https://covercircle.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="CoverCircle is the client diary and team app for life insurance advisors and Development Officers. Clients, meetings, premiums, follow-ups and team updates in one place, in 7 Indian languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Telugu:wght@500&family=Noto+Sans+Tamil:wght@500&family=Noto+Sans+Kannada:wght@500&family=Noto+Sans+Malayalam:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product site shown to Development Officers and advisors, calm and trustworthy
+   IDEA the app itself: the same pastel hero, navy band and client codes the team will use every day
+   PICTURE a phone showing an advisor's day, with the officer's code-only card beside it
+   COLOUR cloud white ground, navy ink, mint/sky/lavender hero field, peach for actions, butter for notes
+   TYPE Plus Jakarta Sans 800 headings + Inter text, Noto for the Indian scripts
+   LAYOUT laptop: headline left, phone right on the pastel field; phone: headline, phone, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fb,#121826);--panel:light-dark(#fff,#1a2233);--soft:light-dark(#eef1f7,#222c40);--ink:light-dark(#23324a,#eef1f7);--mute:light-dark(#53607a,#a9b3c7);--line:light-dark(#e1e6ef,#2e3a52);--navy:#23324a;--mint:light-dark(#a8e0cb,#2f6b58);--mintd:light-dark(#1c7357,#8fe0c2);--peach:#ffb892;--peachs:light-dark(#ffe6dc,#3d2a22);--lav:light-dark(#ece8fb,#2a2646);--sky:light-dark(#e3eefb,#1d2b45);--h1:light-dark(#ddf3ea,#1d3a35);--butter:light-dark(#fff3c9,#3a331c);--coral:light-dark(#b3402c,#ffa394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.08}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.tile{width:38px;height:38px;border-radius:11px;background:var(--navy);display:grid;place-items:center;flex:none}
+.tile svg{width:30px;height:30px}
+.brand b{font-size:21px}
+.nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:13px;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);white-space:nowrap}
+.btn.hot{background:var(--peach);border-color:var(--peach);color:#23324a}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#f4f6fb}
+.btn:hover{filter:brightness(.97)}
+.btn:focus-visible,.nav a:focus-visible{outline:3px solid #7b6fd6;outline-offset:2px}
+.top .btn{min-height:40px;padding:0 15px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--sky) 55%,var(--lav));border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-block:56px 0}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+.lede{font-size:19px;color:var(--mute);margin-top:18px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 56px;font-size:14.5px;color:var(--mute)}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts i{width:8px;height:8px;border-radius:50%;background:var(--mintd);display:inline-block}
+.stage{position:relative;align-self:end;display:flex;justify-content:flex-end;padding-top:10px;min-height:560px}
+.phone{width:300px;border-radius:44px 44px 0 0;background:#0f1726;padding:12px 12px 0;box-shadow:0 30px 60px rgba(35,50,74,.18)}
+.scr{background:#f7f8fb;color:#23324a;border-radius:33px 33px 0 0;overflow:hidden;height:548px;display:flex;flex-direction:column;font-size:12.5px;line-height:1.35}
+.sbar{display:flex;justify-content:space-between;padding:10px 22px 4px;font-weight:600;font-size:12px;background:#23324a;color:#f4f6fb}
+.abar{background:#23324a;color:#f4f6fb;display:flex;align-items:center;gap:8px;padding:6px 14px 12px}
+.abar svg{width:22px;height:22px}
+.abar b{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px}
+.ahero{margin:10px;border-radius:16px;padding:12px;background:linear-gradient(135deg,#ddf3ea,#e3eefb 60%,#ece8fb)}
+.ahero small{color:#53607a}
+.ahero h4{font:800 20px/1.1 "Plus Jakarta Sans",sans-serif;margin:2px 0 10px;letter-spacing:-.02em}
+.abtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.abtns span{border-radius:11px;padding:9px 4px;text-align:center;font-weight:700;background:#fff}
+.abtns span:first-child{background:#ffb892}
+.acard{margin:0 10px 8px;background:#fff;border:1px solid #e3e7f0;border-radius:14px;padding:9px 11px}
+.acard h5{font:700 12.5px Inter,sans-serif;margin:0 0 6px;display:flex;justify-content:space-between}
+.mrow{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 0;border-top:1px solid #eef1f7}
+.mrow:first-of-type{border-top:0}
+.mrow b{font-variant-numeric:tabular-nums}
+.mrow em{font-style:normal;color:#53607a;display:block}
+.chip{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:600;background:#eef1f7;color:#23324a}
+.chip.code{background:#ddf3ea;color:#1c7357;font-family:ui-monospace,Menlo,monospace}
+.chip.due{background:#ffe6dc;color:#b3402c}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.prow .pay{background:#23324a;color:#fff;border-radius:9px;padding:4px 9px;font-weight:700;font-size:11px}
+.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e3e7f0;background:#fff;padding:8px 4px 10px;font-size:10px;font-weight:600;color:#53607a;text-align:center}
+.tabs span:first-child{color:#23324a}
+.docard{position:absolute;left:0;bottom:28px;width:220px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 40px rgba(35,50,74,.16);font-size:13px}
+.docard h6{font:700 13px Inter,sans-serif;margin:0 0 8px;color:var(--mute)}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:64%;background:linear-gradient(90deg,#8fd3bd,#a9d4f2)}
+.big{font:800 28px/1 "Plus Jakarta Sans",sans-serif}
+.coderow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:10px;gap:8px}
+.sample{position:absolute;left:0;top:14px;font-size:12px;color:var(--mute)}
+.langs{background:var(--navy);color:#f4f6fb}
+.langs .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:20px}
+.langs p{font-weight:600;margin-right:8px}
+.langs span{font:500 17px "Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam",Inter,sans-serif;padding:4px 12px;border:1px solid #4a5d85;border-radius:999px}
+section{padding-block:clamp(48px,7vw,88px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+.head h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.head p{color:var(--mute);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.f .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:var(--h1);color:var(--mintd)}
+.f .ic svg{width:22px;height:22px}
+.f h3{font-size:18px;margin-bottom:6px}
+.f p{color:var(--mute);font-size:15px}
+.do{background:var(--lav)}
+.do .f .ic{background:var(--peachs);color:var(--coral)}
+.priv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.priv h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:16px}
+.priv ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.priv li{display:grid;grid-template-columns:26px 1fr;gap:8px}
+.priv li b{display:block}
+.tick{width:22px;height:22px;border-radius:50%;background:var(--h1);color:var(--mintd);display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.view{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.view h4{font:700 14px Inter,sans-serif;color:var(--mute);margin:0 0 12px}
+.view dl{margin:0;display:grid;gap:9px;font-size:14.5px}
+.view dt{font-size:12px;color:var(--mute)}
+.view dd{margin:0;font-weight:600}
+.hid{color:var(--mute);font-weight:500;font-style:italic}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font:800 18px "Plus Jakarta Sans",sans-serif;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--mute);font-size:15px}
+.price{background:linear-gradient(135deg,var(--h1),var(--sky) 55%,var(--lav))}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.price h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:14px}
+.price p{color:var(--mute);font-size:17px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.plan .big{font-size:44px}
+.plan ul{margin:16px 0 20px;padding-left:20px;display:grid;gap:6px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+summary{cursor:pointer;font-weight:700;font-size:16.5px}
+details p{color:var(--mute);margin-top:10px}
+.cta{background:var(--navy);color:#f4f6fb}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-block:52px}
+.cta h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.cta p{color:#c9d2e3;margin-top:8px}
+.cta .btn{border-color:#4a5d85;background:#34466a;color:#f4f6fb}
+.cta .btn.hot{background:var(--peach);border-color:var(--peach);color:#23324a}
+footer{border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px;padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+footer a{display:block;text-decoration:none;margin-bottom:4px}
+footer a:hover{color:var(--ink)}
+.copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}}
+@media(max-width:860px){.hero .wrap,.priv .wrap,.price .wrap,.head{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-top:40px;gap:8px}.facts{margin-bottom:28px}.stage{min-height:540px}.faq{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px) and (min-width:601px){.stage{justify-content:center;align-items:flex-end}.docard{position:relative;left:auto;bottom:auto;order:-1;margin:0 -44px 36px 0;z-index:2}.sample{top:auto;bottom:10px;left:auto;right:0}}
+@media(max-width:600px){.top .btn:not(.hot){display:none}.grid,.views{grid-template-columns:minmax(0,1fr)}.docard{display:none}.stage{justify-content:center}.phone{width:290px}.scr{height:520px}footer .wrap{grid-template-columns:minmax(0,1fr)}.lede{font-size:17px}.hero h1{font-size:40px}}
+@media(prefers-reduced-motion:no-preference){.docard{animation:rise .7s ease-out both .2s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style>
+
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CoverCircle home"><span class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M85.7 29.4 A40 40 0 1 0 85.7 90.6" fill="none" stroke="#a8e0cb" stroke-width="18" stroke-linecap="round"/><circle cx="60" cy="60" r="17" fill="#ffc9a8"/><circle cx="95" cy="60" r="7" fill="#ffe9a8"/></svg></span><b>CoverCircle</b></a>
+    <nav class="nav" aria-label="Sections"><a href="#advisors">For advisors</a><a href="#officers">For DOs</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <a class="btn hot" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>From first meeting to policy issued.</h1>
+      <p class="lede">CoverCircle is the client diary and team app for life insurance advisors and their Development Officer. Every client, meeting, premium and follow-up in one place, in your own language.</p>
+      <div class="ctas"><a class="btn hot" href="#demo">Start the 8-day free trial</a><a class="btn" href="#how">See how it works</a></div>
+      <div class="facts"><span><i></i>Client names stay with the advisor</span><span><i></i>Data kept in India</span><span><i></i>Works without network</span></div>
+    </div>
+    <div class="stage" aria-label="CoverCircle on a phone, with the Development Officer's view beside it">
+      <div class="phone"><div class="scr">
+        <div class="sbar"><span>9:41</span><span>4G ▮▮▮</span></div>
+        <div class="abar"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M85.7 29.4 A40 40 0 1 0 85.7 90.6" fill="none" stroke="#a8e0cb" stroke-width="18" stroke-linecap="round"/><circle cx="60" cy="60" r="17" fill="#ffc9a8"/><circle cx="95" cy="60" r="7" fill="#ffe9a8"/></svg><b>CoverCircle</b></div>
+        <div class="ahero"><small>Good morning, Kiran</small><h4>3 meetings today</h4><div class="abtns"><span>+ New meeting</span><span>+ New client</span></div></div>
+        <div class="acard"><h5>Today <span class="chip">3</span></h5>
+          <div class="mrow"><b>10:30</b><div>Rohit Gupta<em>Proposal · Shankar Nagar</em></div></div>
+          <div class="mrow"><b>1:00</b><div>Sunita Rao<em>Premium collection · Bhilai</em></div></div>
+          <div class="mrow"><b>4:30</b><div>Ajay Kaushik<em>First meeting · Civil Lines</em></div></div>
+        </div>
+        <div class="acard"><h5>Premiums due soon</h5><div class="prow"><div><b>Sanjay Chandrakar</b><br><span class="chip due">Due Fri</span> ₹38k</div><span class="pay">Paid</span></div></div>
+        <div class="acard"><h5>Birthdays today</h5><div class="prow"><div>Meena Sahu · 45 today</div><span class="chip">Send wish</span></div></div>
+        <div class="tabs"><span>Home</span><span>Dashboard</span><span>Clients</span><span>Meetings</span><span>Help</span></div>
+      </div></div>
+      <div class="docard">
+        <h6>Development Officer’s view</h6>
+        <div class="big">64%</div><div class="bar"><i></i></div><small>Team target for December</small>
+        <div class="coderow"><span class="chip code">C-14255</span><span>Proposal · ₹1.34 L</span></div>
+        <div class="coderow"><span class="chip code">C-48209</span><span>Policy issued</span></div>
+      </div>
+      <span class="sample">Sample screens</span>
+    </div>
+  </div>
+</div>
+
+<div class="langs"><div class="wrap"><p>Use it in your language</p><span>English</span><span lang="hi">हिंदी</span><span lang="mr">मराठी</span><span lang="te">తెలుగు</span><span lang="ta">தமிழ்</span><span lang="kn">ಕನ್ನಡ</span><span lang="ml">മലയാളം</span></div></div>
+
+<section id="advisors"><div class="wrap">
+  <div class="head"><h2>Everything an advisor needs in the field</h2><p>Built for agents who are on the move all day. Big buttons, a mic on every remark box, and nothing to learn.</p></div>
+  <div class="grid">
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg></div><h3>Client ledger</h3><p>Every client gets a code and a full history: who met, when, what was said, what comes next.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>Meetings and follow-ups</h3><p>Plan the day, update after each visit, set the next meeting and save it to Google Calendar.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 5h10M7 9h10M10 9c4 0 4 6 0 6H7l7 5"/></svg></div><h3>Premiums due</h3><p>See who pays this week, send a reminder on WhatsApp and mark it paid in one tap.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><h3>Wishes on time</h3><p>Birthdays and anniversaries of clients and their families, with a ready message to send.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 10l4 3"/></svg></div><h3>Referrals</h3><p>Right after a policy, ask for referrals. Each name becomes a new prospect linked to who sent it.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h4"/></svg></div><h3>Cover calculator</h3><p>Show a family how much life cover it needs, and send the answer on WhatsApp.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div><h3>Import old clients</h3><p>Bring in existing clients from phone contacts, Excel, or a photo of the policy.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0"/><circle cx="12" cy="19" r="1"/></svg></div><h3>Works without network</h3><p>Keep updating in a basement or a village. Changes go up when the network comes back.</p></div>
+  </div>
+</div></section>
+
+<section id="officers" class="do"><div class="wrap">
+  <div class="head"><h2>One screen for the Development Officer</h2><p>See how the whole team is doing without calling anyone. Help where it is needed, and keep everyone moving.</p></div>
+  <div class="grid">
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Team dashboard</h3><p>Meetings, follow-ups, active days, open proposals and closings for every advisor.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Monthly targets</h3><p>Set one target for the team or a different one per advisor. Each advisor sees their own progress.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></div><h3>Team messages that ring</h3><p>Post a notice, a Zoom link, a photo or a wish. Every advisor’s phone rings with it.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 5 2 5 5"/></svg></div><h3>Help when asked</h3><p>Advisors ask for a joint visit or closing support. Book a slot or reply from one list.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M8 3h8M9 12h6"/></svg></div><h3>Licence renewals</h3><p>Know whose licence expires in the next 60 days, before it stops anyone from selling.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></div><h3>PDF reports</h3><p>Pick a period and an advisor, or the whole team, and download a report to share or print.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>One evening summary</h3><p>No pings all day. One message each evening with the day’s meetings, closings and requests.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h12M12 6l6 6-6 6"/></svg></div><h3>When someone leaves</h3><p>Their clients go with them. You keep the numbers, and can bring them back any time.</p></div>
+  </div>
+</div></section>
+
+<section id="privacy" class="priv"><div class="wrap">
+  <div>
+    <h2>The client belongs to the advisor</h2>
+    <p class="lede" style="margin-top:0">Advisors see their clients’ names and numbers. The Development Officer sees the work, by client code only.</p>
+    <ul>
+      <li><span class="tick">✓</span><div><b>Code, not name</b>Every client gets a code like C-14255. That is all the officer ever sees.</div></li>
+      <li><span class="tick">✓</span><div><b>Two OTPs to reset a password</b>Log in with mobile and password. A reset needs one OTP on mobile and one on email.</div></li>
+      <li><span class="tick">✓</span><div><b>Stored in India, backed up daily</b>Data sits on servers in Mumbai, with a backup every day.</div></li>
+      <li><span class="tick">✓</span><div><b>Export any time</b>Each advisor can download their own clients as an Excel file.</div></li>
+    </ul>
+  </div>
+  <div class="views" aria-label="The same client as the advisor and the officer see it">
+    <div class="view"><h4>The advisor sees</h4><dl><div><dt>Client</dt><dd>Rakesh Netam</dd></div><div><dt>Phone</dt><dd>+91 98XXX XX214</dd></div><div><dt>Code</dt><dd><span class="chip code">C-14255</span></dd></div><div><dt>Stage</dt><dd>Proposal · ₹1.34 L</dd></div></dl></div>
+    <div class="view"><h4>The officer sees</h4><dl><div><dt>Client</dt><dd class="hid">Private</dd></div><div><dt>Phone</dt><dd class="hid">Private</dd></div><div><dt>Code</dt><dd><span class="chip code">C-14255</span></dd></div><div><dt>Stage</dt><dd>Proposal · ₹1.34 L</dd></div></dl></div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Up and running in a day</h2><p>Very little to learn. If your advisors use WhatsApp, they can use CoverCircle.</p></div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>The officer signs up</h3><p>Start the free trial and add your advisors by name, agency code and mobile, one by one or all at once.</p></div>
+    <div class="step"><b>2</b><h3>Advisors log in</h3><p>Each advisor verifies their mobile and email with an OTP, sets a password and brings in their clients.</p></div>
+    <div class="step"><b>3</b><h3>The team works in one circle</h3><p>Meetings, premiums and wishes on every advisor’s phone. Progress on the officer’s screen.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing" class="price"><div class="wrap">
+  <div><h2>Try it free for 8 days</h2><p>Start with your whole team. After the trial, team plans are priced per advisor, so you pay only for the people who use it.</p></div>
+  <div class="plan"><p style="font-weight:700">Team plan</p><div class="big">8 days free</div><ul><li>Every feature for the officer and all advisors</li><li>All 7 languages</li><li>Phone, tablet and computer</li><li>Support on WhatsApp and email</li></ul><a class="btn hot" href="#demo" style="width:100%">Ask for launch pricing</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><h2>Questions officers ask</h2><p>Anything else, ask us on WhatsApp.</p></div>
+  <div class="faq">
+    <details><summary>Can the Development Officer see my clients’ names?</summary><p>No. Names, phone numbers and family details stay with the advisor. The officer sees each client only by code, with the stage, meetings and premium numbers.</p></details>
+    <details><summary>Which languages does it support?</summary><p>English, Hindi, Marathi, Telugu, Tamil, Kannada and Malayalam. Each person picks their own.</p></details>
+    <details><summary>Does it work without internet?</summary><p>Yes. Advisors can keep adding meetings and remarks. Everything is saved on the phone and goes up when the network is back.</p></details>
+    <details><summary>What happens if an advisor leaves the team?</summary><p>Their clients stay with them and they can download the full list. The officer keeps only the numbers.</p></details>
+    <details><summary>Do I need to install anything?</summary><p>It works in the phone’s browser and can be added to the home screen. Android and iPhone apps are on the way.</p></details>
+    <details><summary>Is CoverCircle made by an insurance company?</summary><p>No. CoverCircle is an independent product of Central India Company, Raipur. It is not made by or linked to any insurer.</p></details>
+  </div>
+</div></section>
+
+<div class="cta" id="demo"><div class="wrap">
+  <div><h2>Bring your whole team into one circle.</h2><p>Book a 15-minute demo on WhatsApp, or write to centralindiaco6@gmail.com.</p></div>
+  <div class="ctas" style="margin-top:0"><a class="btn hot" href="https://wa.me/919203388184?text=Hello%2C%20I%20would%20like%20a%20CoverCircle%20demo%20for%20my%20team.">Book a demo on WhatsApp</a><a class="btn" href="mailto:centralindiaco6@gmail.com?subject=CoverCircle%20demo">Email us</a></div>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <div><b>CoverCircle</b>From first meeting to policy issued. A product of Central India Company.</div>
+  <div><b>Company</b><a href="#advisors">Features</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refund.html">Refund &amp; Cancellation</a></div>
+  <div><b>Contact</b>Central India Company<br>401, Lalganga Business Park, Pachpedi Naka, Raipur, Chhattisgarh 492001<br>+91 92033 88184<br>centralindiaco6@gmail.com</div>
+  <p class="copy">© 2026 Central India Company. CoverCircle is not affiliated with any insurance company.</p>
+</div></footer>
+
+</body>
+</html>
