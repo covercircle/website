@@ -18,7 +18,7 @@ Always spell the surname "Sisodiya".
 - Keep the pastel look: navy text #23324a, mint/sky/lavender hero, peach buttons.
 - Tagline: "From first meeting to policy issued."
 - No prices on the site until the owner gives them ("Ask for launch pricing").
-- The "Log in" button links to https://app.covercircle.in; it stays hidden until the pilot app is live.
+- The "Log in" button links to https://app.covercircle.in; it is shown now that the pilot app is live.
 - Check the page at phone width (390px) and laptop width before pushing.
 - Legal pages: show "Last updated" date; owner should have them reviewed by a CA or lawyer.
 
