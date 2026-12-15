@@ -20,9 +20,10 @@ Always spell the surname "Sisodiya".
 ## Rules for changes
 - Keep the pastel look: navy text #23324a, mint/sky/lavender hero, peach buttons.
 - Tagline: "From first meeting to policy issued."
-- Prices (owner, final on 15 Dec 2026), per year, plus 18% GST: single advisor Rs 999; team up to 50 advisors Rs 9,999;
-  up to 100 Rs 14,999; up to 200 Rs 19,999; unlimited advisors Rs 25,999. Every plan: free onboarding, free tutorial,
-  customer support. Buying is by WhatsApp till Razorpay is set up. Same team prices are in the app (`PRICES`); keep in step.
+- Prices (owner, final on 15 Dec 2026), per year, plus 18% GST, team plans only: Starter up to 50 advisors Rs 9,999;
+  Growth up to 100 Rs 14,999; Pro up to 200 Rs 19,999; Unlimited Rs 25,999. Every plan has every feature, free onboarding,
+  free tutorial, customer support. Shown as 4 columns. No single-advisor plan (owner removed it on 15 Dec 2026; maybe later).
+  Buying is by WhatsApp till Razorpay is set up. Same plans are in the app (`PRICES`); keep in step.
 - The "Log in" button links to https://app.covercircle.in; it is shown now that the pilot app is live.
 - Check the page at phone width (390px) and laptop width before pushing.
 - Legal pages: show "Last updated" date; owner should have them reviewed by a CA or lawyer.
