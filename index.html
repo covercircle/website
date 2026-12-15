@@ -125,6 +125,13 @@ section{padding-block:clamp(48px,7vw,88px)}
 .step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font:800 18px "Plus Jakarta Sans",sans-serif;margin-bottom:14px}
 .step h3{font-size:19px;margin-bottom:6px}
 .step p{color:var(--mute);font-size:15px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vcard{position:relative;display:block;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#17233a;aspect-ratio:16/9;box-shadow:0 10px 30px rgba(35,50,74,.14)}
+.vcard img,.vcard iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vplay{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#ffb892;display:grid;place-items:center;transition:transform .15s}.vcard:hover .vplay,.vcard:focus-visible .vplay{transform:scale(1.08)}
+.vplay:after{content:"";border-left:24px solid #17233a;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vlab{position:absolute;right:14px;bottom:14px;background:rgba(23,35,58,.85);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px}
+@media(max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 .price{background:linear-gradient(135deg,var(--h1),var(--sky) 55%,var(--lav))}
 .price .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
 .price h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:14px}
@@ -171,7 +178,7 @@ footer a:hover{color:var(--ink)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="CoverCircle home"><span class="tile"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M85.7 29.4 A40 40 0 1 0 85.7 90.6" fill="none" stroke="#a8e0cb" stroke-width="18" stroke-linecap="round"/><circle cx="60" cy="60" r="17" fill="#ffc9a8"/><circle cx="95" cy="60" r="7" fill="#ffe9a8"/></svg></span><b>CoverCircle</b></a>
-    <nav class="nav" aria-label="Sections"><a href="#advisors">For advisors</a><a href="#officers">For team leaders</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="#video">Video</a><a href="#advisors">For advisors</a><a href="#officers">For team leaders</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
     <a class="btn" href="https://app.covercircle.in">Log in</a>
     <a class="btn hot" href="#demo">Book a demo</a>
   </div>
@@ -212,6 +219,15 @@ footer a:hover{color:var(--ink)}
 </div>
 
 <div class="langs"><div class="wrap"><p>Use it in your language</p><span>English</span><span lang="hi">हिंदी</span><span lang="mr">मराठी</span><span lang="te">తెలుగు</span><span lang="ta">தமிழ்</span><span lang="kn">ಕನ್ನಡ</span><span lang="ml">മലയാളം</span></div></div>
+
+<section id="video"><div class="wrap">
+  <div class="head"><h2>See CoverCircle in 2 minutes</h2><p>A short introduction, in Hindi and in English.</p></div>
+  <div class="vgrid">
+    <button class="vcard" data-yt="powXx6QhU-A" aria-label="Play the Hindi introduction video"><img src="cover-hi.jpg" alt="CoverCircle introduction in Hindi" width="1280" height="720" loading="lazy"><span class="vplay"></span><span class="vlab">हिंदी · 2 min</span></button>
+    <button class="vcard" data-yt="l866eexg9DY" aria-label="Play the English introduction video"><img src="cover-en.jpg" alt="CoverCircle introduction in English" width="1280" height="720" loading="lazy"><span class="vplay"></span><span class="vlab">English · 2 min</span></button>
+  </div>
+  <p style="margin-top:14px;font-size:14px;color:var(--mute)">More on our <a href="https://www.youtube.com/@covercircle" target="_blank" rel="noopener">YouTube channel</a>.</p>
+</div></section>
 
 <section id="advisors"><div class="wrap">
   <div class="head"><h2>Everything an advisor needs in the field</h2><p>Built for agents who are on the move all day. Big buttons, a mic on every remark box, and nothing to learn.</p></div>
@@ -298,5 +314,6 @@ footer a:hover{color:var(--ink)}
   <p class="copy">© 2026 Central India Company. CoverCircle is not affiliated with any insurance company.</p>
 </div></footer>
 
+<script>document.querySelectorAll('.vcard').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.innerHTML='';b.appendChild(f)})});</script>
 </body>
 </html>

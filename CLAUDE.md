@@ -28,6 +28,10 @@ Always spell the surname "Sisodiya".
 - Check the page at phone width (390px) and laptop width before pushing.
 - Legal pages: show "Last updated" date; owner should have them reviewed by a CA or lawyer.
 
+- Videos: the home page section `#video` shows two cover images (`cover-hi.jpg`, `cover-en.jpg`); a click loads the YouTube
+  player (channel @covercircle, company account; Hindi `powXx6QhU-A`, English `l866eexg9DY`). Videos are not stored on the site.
+- `googlee83f8e2ffdd331bc.html` is the Google Search Console ownership file. Never delete it.
+
 ## Related
 - Firebase project `covercircle` (Firestore in asia-south1 Mumbai), owned by centralindiaco6@gmail.com.
 - Pilot web app will live at app.covercircle.in (separate repo).
