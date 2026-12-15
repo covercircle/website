@@ -20,7 +20,9 @@ Always spell the surname "Sisodiya".
 ## Rules for changes
 - Keep the pastel look: navy text #23324a, mint/sky/lavender hero, peach buttons.
 - Tagline: "From first meeting to policy issued."
-- No prices on the site until the owner gives them ("Ask for launch pricing").
+- Prices (owner, 15 Dec 2026), all per year: single advisor Rs 999; up to 50 advisors Rs 79,999; up to 100 Rs 1,39,999;
+  up to 200 Rs 2,39,999; up to 300 Rs 3,29,999; more than 300 on request. Buying is by WhatsApp till Razorpay is set up.
+  The same team prices are in the app (`PRICES` in index.html); keep both in step.
 - The "Log in" button links to https://app.covercircle.in; it is shown now that the pilot app is live.
 - Check the page at phone width (390px) and laptop width before pushing.
 - Legal pages: show "Last updated" date; owner should have them reviewed by a CA or lawyer.
