@@ -11,6 +11,9 @@ Always spell the surname "Sisodiya".
 
 ## Files
 - `index.html` home page, `privacy.html`, `terms.html`, `refund.html` legal pages.
+- `demo/index.html` live demo with sample data (one DO, 10 advisors, no login, resets on reload). It is BUILT from the app repo:
+  do not edit it by hand. Rebuild with `demo/build/build_site_demo.py` (reads the app's `public/index.html` and `demo_mock.js`).
+  Calls, SMS and WhatsApp links to sample numbers are blocked in the demo because the numbers are made up.
 - `favicon.svg`, `apple-touch-icon.png`, `og-image.png` (WhatsApp/social preview), `robots.txt`, `sitemap.xml`.
 - Plain HTML and CSS, no build step. Fonts from Google Fonts only.
 
@@ -25,3 +28,4 @@ Always spell the surname "Sisodiya".
 ## Related
 - Firebase project `covercircle` (Firestore in asia-south1 Mumbai), owned by centralindiaco6@gmail.com.
 - Pilot web app will live at app.covercircle.in (separate repo).
+- Free trial shown on the site: 15 days (owner changed it from 8 on 15 Dec 2026). Keep index, terms and refund in step.
