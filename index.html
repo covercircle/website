@@ -126,11 +126,13 @@ section{padding-block:clamp(48px,7vw,88px)}
 .step h3{font-size:19px;margin-bottom:6px}
 .step p{color:var(--mute);font-size:15px}
 .price{background:linear-gradient(135deg,var(--h1),var(--sky) 55%,var(--lav))}
-.price .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.price .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
 .price h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:14px}
 .price p{color:var(--mute);font-size:17px}
 .plan{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
 .plan .big{font-size:44px}
+.prow2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.prow2 small{color:var(--mute);font-size:13px}.prow2 .amt{font:800 18px/1.2 "Plus Jakarta Sans",sans-serif;text-align:right;white-space:nowrap}.prow2 .amt small{font-weight:500}.prow2 .btn{padding:8px 12px;font-size:13px;white-space:nowrap}.tag{font-size:11px;font-weight:700;background:var(--hot,#ffb899);border-radius:99px;padding:2px 8px;white-space:nowrap}
+@media(max-width:520px){.prow2{grid-template-columns:minmax(0,1fr) auto}.prow2 .btn{grid-column:1/-1}}
 .plan ul{margin:16px 0 20px;padding-left:20px;display:grid;gap:6px}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
@@ -258,8 +260,8 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pricing" class="price"><div class="wrap">
-  <div><h2>Try it free for 15 days</h2><p>Start with your whole team. After the trial, ask us for the plan that fits your team.</p></div>
-  <div class="plan"><p style="font-weight:700">Team plan</p><div class="big">15 days free</div><ul><li>Every feature for the team leader and all advisors</li><li>All 7 languages</li><li>Phone, tablet and computer</li><li>Support on WhatsApp and email</li></ul><a class="btn hot" href="#demo" style="width:100%">Ask for launch pricing</a></div>
+  <div><h2>Try it free for 15 days</h2><p>The trial has every feature, with up to 4 advisors. After that, pick the yearly plan that fits you. Your login and data stay the same.</p><ul style="margin:16px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--mute)"><li>Free onboarding</li><li>Free tutorial</li><li>Customer support, always there to solve your problem</li></ul><a class="btn hot" href="https://app.covercircle.in" style="margin-top:18px">Start the free trial</a></div>
+  <div class="plan"><p style="font-weight:700">Yearly plans</p><div class="prow2"><div><b>Single advisor</b><br><small>One advisor, with their own clients</small></div><div class="amt">₹999<small> a year</small></div><a class="btn" href="https://wa.me/919203388184?text=I%20want%20the%20CoverCircle%20plan%3A%20Single%20advisor%20%28%E2%82%B9999%20a%20year%20%2B%2018%25%20GST%29." target="_blank" rel="noopener">Buy on WhatsApp</a></div><div class="prow2"><div><b>Team: up to 50 advisors</b><br><small>Team leader and team</small></div><div class="amt">₹9,999<small> a year</small></div><a class="btn" href="https://wa.me/919203388184?text=I%20want%20the%20CoverCircle%20plan%3A%20Team%3A%20up%20to%2050%20advisors%20%28%E2%82%B99%2C999%20a%20year%20%2B%2018%25%20GST%29." target="_blank" rel="noopener">Buy on WhatsApp</a></div><div class="prow2"><div><b>Team: up to 100 advisors</b><br><small>Team leader and team</small></div><div class="amt">₹14,999<small> a year</small></div><a class="btn" href="https://wa.me/919203388184?text=I%20want%20the%20CoverCircle%20plan%3A%20Team%3A%20up%20to%20100%20advisors%20%28%E2%82%B914%2C999%20a%20year%20%2B%2018%25%20GST%29." target="_blank" rel="noopener">Buy on WhatsApp</a></div><div class="prow2"><div><b>Team: up to 200 advisors</b><br><small>Team leader and team</small></div><div class="amt">₹19,999<small> a year</small></div><a class="btn" href="https://wa.me/919203388184?text=I%20want%20the%20CoverCircle%20plan%3A%20Team%3A%20up%20to%20200%20advisors%20%28%E2%82%B919%2C999%20a%20year%20%2B%2018%25%20GST%29." target="_blank" rel="noopener">Buy on WhatsApp</a></div><div class="prow2"><div><b>Team: unlimited advisors</b><br><small>More than 200, as many as you like</small></div><div class="amt">₹25,999<small> a year</small></div><a class="btn" href="https://wa.me/919203388184?text=I%20want%20the%20CoverCircle%20plan%3A%20Team%3A%20unlimited%20advisors%20%28%E2%82%B925%2C999%20a%20year%20%2B%2018%25%20GST%29." target="_blank" rel="noopener">Buy on WhatsApp</a></div><p style="font-size:13px;margin-top:12px">All prices are for one year, plus 18% GST. Every plan has all features and all 7 languages.</p></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
