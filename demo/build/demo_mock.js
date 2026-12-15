@@ -40,7 +40,7 @@
     onSession(f) { L.add(f); f(session); },
     async lookup(id) { const mm = find(id); return mm ? { found: true, registered: !!mm.registered, masked: '+91 ' + mm.phone.slice(0, 2) + 'xxx xx' + mm.phone.slice(-3), login: mm.id } : { found: false }; },
     async login(memberId) { const mm = DATA.members.find(x => x.id === memberId); if (!mm) throw { message: 'This number or code is not in any team.' }; setS(mk(mm)); },
-    async loginId(id) { const mm = find(id); if (!mm) throw { message: 'This number or code is not in any team. Check it, or ask your Development Officer to add you first.' }; setS(mk(mm)); },
+    async loginId(id) { const mm = find(id); if (!mm) throw { message: 'This number or code is not in any team. Check it, or ask your team leader to add you first.' }; setS(mk(mm)); },
     async sendSms() {}, async confirmSms() {}, async sendEmailOtp() { return { to: 'demo@example.com' }; }, async verifyEmailOtp() { return { ok: true }; },
     async finishSetup() { return { ok: true, login: session ? session.member : 'do' }; }, async changePassword() {},
     async logout() { setS(null); },
@@ -66,7 +66,7 @@
     if (!sel) return;
     const cur = session ? session.member : '';
     sel.textContent = '';
-    DATA.members.filter(m => !m.left).forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = (m.role === 'do' ? 'Development Officer: ' : 'Advisor: ') + m.name; if (m.id === cur) o.selected = true; sel.appendChild(o); });
+    DATA.members.filter(m => !m.left).forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = (m.role === 'do' ? 'Team leader: ' : 'Advisor: ') + m.name; if (m.id === cur) o.selected = true; sel.appendChild(o); });
     if (!cur) { const o = document.createElement('option'); o.value = ''; o.textContent = 'Logged out'; o.selected = true; sel.prepend(o); }
   }
   if (sel) sel.addEventListener('change', () => { const mm = DATA.members.find(x => x.id === sel.value); if (!mm) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } if (session) setS(null); setTimeout(() => setS(mk(mm)), 60); });
